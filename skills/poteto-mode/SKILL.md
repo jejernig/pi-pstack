@@ -12,6 +12,7 @@ disable-model-invocation: true
 
 Remaining triggers:
 
+- Varsity development → read `varsity-home/docs/runbooks/poteto-mode-cultural-models.md` before the first reply and apply the route that matches the step. It is generated from `scripts/japanese_models.rs` and maps the 14 cultural models to their ADRs and runbooks. Do not force a model whose trigger does not match.
 - Nontrivial change, architecture decision, or "are we sure?" → the **how** skill.
 - Before reading or searching a candidate repository path, call `repository_discover` with the actual Git root. Use `read` or `rg` on the returned path; when missing, use its neighboring paths.
 - Before asking the user to choose an approach, classify the fork. If running a probe can answer it, use the Prototype playbook (`playbooks/prototype.md`) and let evidence decide. Ask only for a genuine product or preference decision that no experiment can settle.
@@ -104,6 +105,10 @@ Every playbook ends with a reply written this way, PR link as `https://github.co
 ## Comments
 
 Comments follow the same rule as the reply. Write them clean as you go; a flat "no narrating comments" ban doesn't catch them, you have to not write them in the first place. The case we keep catching is a verify or test script that narrates its phases, a `// Phase 1: add cards` line above the block. Delete it; the assertion or log string is the only doc you need. Write `assert(ok, 'persisted across restart')`, not a `// move the card` comment plus the code. This applies to every file you produce, including the delegate's diff and the verify script. Keep a comment only for a non-obvious *why* the code can't show.
+
+## Cultural models in a Varsity session
+
+Every Varsity development session reads `varsity-home/docs/runbooks/poteto-mode-cultural-models.md` with this skill. The file is generated from the registry and names each model's ADR and runbook. Apply a route only when its trigger matches the work. A bug fix reads the root-cause and Gemba ADRs, contested decisions use Ringi and Ma, user-facing work applies Omotenashi, and the story does not close until the Osoji route is recorded. The model's ADR is the rule; its runbook is the procedure. This is session-start awareness, not a second playbook: the playbook steps stay above, and the cultural route decides what a step must leave behind.
 
 ## Playbooks
 
